@@ -355,11 +355,18 @@ function listBox(x, agenda){
   }}, text, date, el("button",{className:"main",textContent:"Tambah"}));
   return el("div",{className:"card"}, el("b",{textContent:title}), ...sorted().filter(t => t.sub===x.sub && isAgenda(t)===agenda).map(taskItem), form);
 }
+const GRADING = {"经络腧穴":[
+  "平时成绩 60分 (nilai harian):",
+  "• 每章节课程学习及测试题 20分 (materi + soal tiap bab)",
+  "• 特定穴歌诀背诵 10分 (hafalan lagu 特定穴)",
+  "• 平时作业 10分 (PR)",
+  "• 点穴考试 20分, ujian 19 April 2027. ⚠️ Di bawah 12分 tidak boleh ikut ujian teori",
+  "期末考试 40分: 闭卷 (tutup buku), nilai 100 dikali 40%"]};
 function infoBox(sub){
   const times = CLASSES.filter(c => c[2]===sub).map(c => el("p",{style:"margin:8px 0 0"}, el("b",{textContent:`${DAYS[c[0]]} ${c[1]}-${END[c[1]]}`}), el("br"), `Ruang: ${roomOf(c) || "belum ada info"}`, ...(c[4] ? [el("br"), el("small",{textContent:c[4]})] : [])));
   return el("details",{className:"card"}, el("summary",{}, el("b",{textContent:"ℹ️ Info kelas"})),
     el("p",{textContent:`Guru: ${teacherOf(sub)}`,style:"margin:8px 0 0"}), ...times,
-    el("p",{style:"margin:8px 0 0"}, el("b",{textContent:"Persentase nilai"}), el("br"), "Belum ada info."));
+    el("p",{style:"margin:8px 0 0"}, el("b",{textContent:"Persentase nilai"}), el("br"), ...(GRADING[sub] ? GRADING[sub].flatMap((t,i) => i ? [el("br"), t] : [t]) : ["Belum ada info."])));
 }
 function sessionView(x){
   const ready = PREVIEWS[`${x.sub}|${x.date}`];
