@@ -314,8 +314,8 @@ function meetings(sub){
     const d = new Date(anchor); d.setDate(d.getDate() + (w - data.week.n)*7 + c[0]);
     dates.add(ymd(d));
   }
-  // pertemuan baru muncul 2 hari sebelum kelas
-  const limit = new Date(); limit.setDate(limit.getDate()+2);
+  // pertemuan baru muncul 1 hari sebelum kelas
+  const limit = new Date(); limit.setDate(limit.getDate()+1);
   return [...dates].filter(d => d <= ymd(limit)).sort();
 }
 function openMeeting(sub, date){
@@ -335,7 +335,7 @@ function classView(sub){
     infoBox(sub),
     el("h2",{textContent:"Tugas & ujian pelajaran ini"}), ...(tasks.some(t => !isAgenda(t)) ? tasks.filter(t => !isAgenda(t)).map(taskItem) : [empty("Belum ada tugas.")]),
     el("h2",{textContent:"Agenda pelajaran ini"}), ...(tasks.some(isAgenda) ? tasks.filter(isAgenda).map(taskItem) : [empty("Belum ada agenda.")]),
-    el("h2",{textContent:"Pertemuan kelas 📅"}), ...(coming.length ? coming.map(row) : [empty("Pertemuan berikutnya muncul 2 hari sebelum kelas.")]),
+    el("h2",{textContent:"Pertemuan kelas 📅"}), ...(coming.length ? coming.map(row) : [empty("Pertemuan berikutnya muncul 1 hari sebelum kelas.")]),
     ...(past.length ? [el("h2",{textContent:"Sudah lewat"}), ...past.reverse().map(row)] : [])
   ];
 }
