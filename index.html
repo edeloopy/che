@@ -200,7 +200,7 @@ function cute(root){
     n.replaceWith(...n.data.split(new RegExp(emoRe, "gu")).map((part,i) => i%2 ? Object.assign(document.createElement("img"), {src:EMOJI[part], alt:"", className:"emo"}) : part).filter(Boolean));
   }
 }
-const PREVIEWS = {"经络腧穴|2026-12-28": "Perkiraan materi: 经络总论 (pengantar meridian).\n1. 经络 = 经脉 (jalur utama) + 络脉 (cabang).\n2. Ada 十二经脉, 奇经八脉, dan 十五络脉.\n3. Urutan aliran: 肺→大肠→胃→脾→心→小肠→膀胱→肾→心包→三焦→胆→肝.\nCoba jawab: 奇经八脉 itu apa saja?", "医古文|2026-12-29": "Perkiraan materi: 《秦医缓和》 (dari 左传).\n1. 医缓 memeriksa 晋景公: asal ungkapan 病入膏肓 (penyakit sudah tak tertolong).\n2. 医和 memeriksa 晋平公 dan menjelaskan 六气: 阴、阳、风、雨、晦、明.\nCoba jawab: 膏肓 itu di mana?", "方剂学|2026-12-29": "Perkiraan materi: 总论 (pengantar formula).\n1. Susunan resep: 君、臣、佐、使 (peran tiap herbal).\n2. 八法: 汗、吐、下、和、温、清、消、补.\nCoba jawab: apa tugas 君药?", "组胚|2026-12-30": "Perkiraan materi: 绪论 (pengantar histologi dan embriologi).\n1. Empat jaringan dasar: 上皮组织、结缔组织、肌组织、神经组织.\n2. Pewarnaan HE: inti sel kebiruan (嗜碱性), sitoplasma umumnya merah muda (嗜酸性).\nCoba jawab: sebutkan contoh tiap jaringan.", "推拿手法|2026-12-30": "Perkiraan materi: pengantar teknik 推拿.\n1. Syarat gerakan: 持久、有力、均匀、柔和、深透 (tahan lama, bertenaga, merata, lembut, meresap).\n2. Contoh teknik: 一指禅推法、滚法、揉法.\nCoba: latih 揉法 pelan di lengan sendiri."};
+const PREVIEWS = {"经络腧穴|2026-12-28": "Perkiraan materi: 经络总论 (pengantar meridian).\n1. 经络 = 经脉 (jalur utama) + 络脉 (cabang).\n2. Ada 十二经脉, 奇经八脉, dan 十五络脉.\n3. Urutan aliran: 肺→大肠→胃→脾→心→小肠→膀胱→肾→心包→三焦→胆→肝.\nCoba jawab: 奇经八脉 itu apa saja?", "医古文|2026-12-29": "Perkiraan materi: 《秦医缓和》 (dari 左传).\n1. 医缓 memeriksa 晋景公: asal ungkapan 病入膏肓 (penyakit sudah tak tertolong).\n2. 医和 memeriksa 晋平公 dan menjelaskan 六气: 阴、阳、风、雨、晦、明.\nCoba jawab: 膏肓 itu di mana?", "方剂学|2026-12-29": "Perkiraan materi: 总论 (pengantar formula).\n1. Susunan resep: 君、臣、佐、使 (peran tiap herbal).\n2. 八法: 汗、吐、下、和、温、清、消、补.\nCoba jawab: apa tugas 君药?", "组胚|2026-12-30": "Perkiraan materi: 绪论 (pengantar histologi dan embriologi).\n1. Empat jaringan dasar: 上皮组织、结缔组织、肌组织、神经组织.\n2. Pewarnaan HE: inti sel kebiruan (嗜碱性), sitoplasma umumnya merah muda (嗜酸性).\nCoba jawab: sebutkan contoh tiap jaringan.", "推拿手法|2026-12-30": "Perkiraan materi: pengantar teknik 推拿.\n1. Syarat gerakan: 持久、有力、均匀、柔和、深透 (tahan lama, bertenaga, merata, lembut, meresap).\n2. Contoh teknik: 一指禅推法、滚法、揉法.\nCoba: latih 揉法 pelan di lengan sendiri.", "病理学|2026-12-31": "Perkiraan materi: 细胞和组织的适应与损伤 (adaptasi dan cedera sel).\n1. Empat bentuk 适应: 萎缩 (mengecil), 肥大 (membesar), 增生 (jumlah sel bertambah), 化生 (berubah jenis sel).\n2. Cedera yang bisa pulih (变性): contohnya 细胞水肿 dan 脂肪变.\n3. Kematian sel: 坏死 (nekrosis, disertai radang) vs 凋亡 (apoptosis, terprogram, tanpa radang).\n4. Jenis 坏死: 凝固性、液化性、纤维素样坏死.\nCoba jawab: apa beda 肥大 dan 增生?", "医古文|2026-12-31": "Perkiraan materi: 《扁鹊传》 (dari 史记, karya 司马迁).\n1. 扁鹊 belajar dari 长桑君, lalu dikenal sebagai tabib yang sangat ahli.\n2. Kasus 虢太子: 尸厥 (pingsan seperti mati) berhasil disadarkan.\n3. Kasus 齐桓侯: penyakit dari 腠理 masuk ke 血脉、肠胃、骨髓 karena terlambat diobati.\n4. 六不治: enam keadaan yang sulit diobati, misalnya 信巫不信医 (percaya dukun, bukan tabib).\nCoba jawab: kenapa 扁鹊 akhirnya pergi dari 齐桓侯?"};
 const FACTS = ["《黄帝内经》 (Huangdi Neijing), kitab dasar 中医, terdiri dari dua bagian: 《素问》 dan 《灵枢》.", "张仲景 (Zhang Zhongjing) menulis 《伤寒杂病论》 dan dijuluki 医圣, si “orang suci pengobatan”.", "李时珍 (Li Shizhen) menyusun 《本草纲目》 selama kurang lebih 27 tahun.", "《本草纲目》 mencatat 1.892 jenis bahan obat.", "华佗 (Hua Tuo) terkenal memakai 麻沸散, ramuan bius untuk operasi. Sayangnya resep aslinya sudah hilang.", "五禽戏, senam yang dikaitkan dengan 华佗, meniru gerakan harimau, rusa, beruang, monyet, dan burung.", "《神农本草经》 membagi 365 obat menjadi tiga kelas: 上品, 中品, dan 下品.", "四诊, empat cara memeriksa dalam 中医, adalah 望 (melihat), 闻 (mendengar dan membaui), 问 (bertanya), 切 (meraba nadi).", "闻 dalam 四诊 artinya bukan cuma mendengar, tapi juga mencium bau.", "十二正经 ditambah 任脉 dan 督脉 sering disebut 十四经.", "Standar WHO mengakui 361 titik akupunktur pada 14 meridian.", "合谷 (LI4), titik di antara ibu jari dan telunjuk, secara tradisional dihindari pada ibu hamil.", "足三里 (ST36) adalah salah satu titik paling terkenal untuk menguatkan limpa dan lambung.", "涌泉 (KI1) di telapak kaki adalah titik pertama meridian ginjal.", "百会 (GV20) ada di puncak kepala, namanya berarti “seratus pertemuan”.", "皇甫谧 (Huangfu Mi) menulis 《针灸甲乙经》, kitab akupunktur-moksibusi tertua yang khusus dan masih ada.", "王惟一 pada masa Dinasti Song membuat patung perunggu bertitik akupunktur (针灸铜人) untuk ujian murid.", "Saat ujian dengan 针灸铜人, patungnya dilapisi lilin dan diisi air. Kalau tusukan tepat, airnya keluar.", "五味, lima rasa obat, adalah 酸 asam, 苦 pahit, 甘 manis, 辛 pedas, dan 咸 asin.", "四气, empat sifat obat, adalah 寒 dingin, 热 panas, 温 hangat, dan 凉 sejuk.", "Susunan resep 中医 punya peran seperti kerajaan: 君, 臣, 佐, 使.", "四君子汤 berisi 人参, 白术, 茯苓, dan 甘草, resep dasar untuk menambah qi.", "四物汤 berisi 熟地黄, 当归, 白芍, dan 川芎, resep dasar untuk menambah darah.", "甘草 (akar manis) muncul di sangat banyak resep, salah satunya untuk menyelaraskan obat-obat lain.", "麻黄汤 hanya terdiri dari empat bahan: 麻黄, 桂枝, 杏仁, 甘草.", "六味地黄丸 dikembangkan oleh 钱乙 (Qian Yi), tokoh besar pengobatan anak.", "孙思邈 (Sun Simiao) dijuluki 药王, si “raja obat”.", "孙思邈 menulis 《大医精诚》, teks tentang etika dan ketulusan seorang tabib.", "扁鹊 (Bian Que) adalah tabib legendaris yang dikaitkan dengan awal pemeriksaan nadi.", "叶天士 adalah tokoh penting aliran 温病 (penyakit hangat) pada masa Dinasti Qing.", "屠呦呦 (Tu Youyou) menemukan artemisinin dengan petunjuk dari naskah kuno 葛洪, lalu meraih Nobel 2015.", "Huruf 药 (obat) versi tradisional, 藥, punya radikal rumput di atas dan 樂 (musik, gembira) di bawah.", "Huruf 医 versi tradisional, 醫, di bagian bawahnya ada 酉, yang berkaitan dengan arak.", "五脏 adalah 心, 肝, 脾, 肺, 肾.", "Dalam 五行: 肝 milik kayu, 心 api, 脾 tanah, 肺 logam, 肾 air.", "Dalam 中医, lima emosi dipasangkan dengan organ: 怒 hati, 喜 jantung, 思 limpa, 悲 paru, 恐 ginjal.", "“冬病夏治” artinya penyakit yang sering kambuh di musim dingin dirawat sejak musim panas, misalnya dengan 三伏贴.", "推拿 dulu juga disebut 按摩 atau 按跷.", "八段锦 adalah latihan 气功 berisi delapan gerakan.", "Akupunktur-moksibusi 中医 masuk daftar Warisan Budaya Takbenda UNESCO pada 2010."];
 const CALENDAR = [];
 const STUDY = [];
@@ -355,7 +355,15 @@ function listBox(x, agenda){
   }}, text, date, el("button",{className:"main",textContent:"Tambah"}));
   return el("div",{className:"card"}, el("b",{textContent:title}), ...sorted().filter(t => t.sub===x.sub && isAgenda(t)===agenda).map(taskItem), form);
 }
-const GRADING = {"经络腧穴":[
+const GRADING = {"方剂学":[
+  "平时过程性评价 40% (nilai harian):",
+  "• 超星学习通: video, latihan, PR 15% (selesai sebelum mata kuliah berakhir)",
+  "• 小组合作学习 3x 15% (kerja kelompok)",
+  "• 课堂测验 1-2x 5% (kuis kelas)",
+  "• 考勤 5% (absensi)",
+  "期中考试 20%: 40首方歌, 3x tes (13 Jan 2027: 15首, 10 Mar: 30首, 7 Apr: 40首)",
+  "期末考试 40%: 闭卷 (tutup buku), jadwal belum ditentukan"],
+"经络腧穴":[
   "平时成绩 60分 (nilai harian):",
   "• 每章节课程学习及测试题 20分 (materi + soal tiap bab)",
   "• 特定穴歌诀背诵 10分 (hafalan lagu 特定穴)",
@@ -388,6 +396,15 @@ function when(date){
   const today = new Date(); today.setHours(0,0,0,0);
   const left = Math.round((new Date(date+"T00:00") - today) / 864e5);
   return left === 0 ? "hari ini" : left > 0 ? `${left} hari lagi` : `lewat ${-left} hari`;
+}
+// ujian dari dosen: ditambah sekali; yang sudah dihapus tidak muncul lagi
+const EXAMS = [["fj-fangge-1","2027-01-13",15],["fj-fangge-2","2027-03-10",30],["fj-fangge-3","2027-04-07",40]];
+function addExams(){
+  data.seeded = data.seeded || [];
+  for(const [id,date,n] of EXAMS) if(!data.seeded.includes(id)){
+    data.seeded.push(id);
+    data.tasks.push({text:`Tes 方歌 ke-${id.slice(-1)} (${n}首)`,sub:"方剂学",kind:"Ujian",date,done:false});
+  }
 }
 const sorted = () => [...data.tasks].sort((a,b) => a.done - b.done || a.date.localeCompare(b.date));
 function taskItem(t){
@@ -489,7 +506,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 document.querySelectorAll(".pills button").forEach(b => b.onclick = () => {
   b.parentElement.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); $(x.dataset.view).classList.toggle("hidden", x!==b); });
 });
-function drawAll(){ drawClass(); drawHome(); drawSchedule(); drawTasks(); drawStudy(); drawGrades(); drawAbsent(); }
+function drawAll(){ addExams(); drawClass(); drawHome(); drawSchedule(); drawTasks(); drawStudy(); drawGrades(); drawAbsent(); }
 /* sinkron antar perangkat: hanya aktif di versi web (Google Apps Script) */
 // Sinkron aktif hanya kalau dibuka lewat link pribadi (#k=...). Kunci tidak ada di dalam halaman.
 const API = "https://script.google.com/macros/s/AKfycbyZCNVvCuXOQjV1LQFXl7pX8f0vBwBTj_MZrJ4e_v076aXQGl8rA0RJbjd402MY6YuPpQ/exec";
