@@ -355,7 +355,15 @@ function listBox(x, agenda){
   }}, text, date, el("button",{className:"main",textContent:"Tambah"}));
   return el("div",{className:"card"}, el("b",{textContent:title}), ...sorted().filter(t => t.sub===x.sub && isAgenda(t)===agenda).map(taskItem), form);
 }
-const GRADING = {"经络腧穴":[
+const GRADING = {"方剂学":[
+  "平时过程性评价 40% (nilai harian):",
+  "• 超星学习通: video, latihan, PR 15% (selesai sebelum mata kuliah berakhir)",
+  "• 小组合作学习 3x 15% (kerja kelompok)",
+  "• 课堂测验 1-2x 5% (kuis kelas)",
+  "• 考勤 5% (absensi)",
+  "期中考试 20%: 40首方歌, 3x tes (13 Jan 2027: 15首, 10 Mar: 30首, 7 Apr: 40首)",
+  "期末考试 40%: 闭卷 (tutup buku), jadwal belum ditentukan"],
+"经络腧穴":[
   "平时成绩 60分 (nilai harian):",
   "• 每章节课程学习及测试题 20分 (materi + soal tiap bab)",
   "• 特定穴歌诀背诵 10分 (hafalan lagu 特定穴)",
@@ -388,6 +396,15 @@ function when(date){
   const today = new Date(); today.setHours(0,0,0,0);
   const left = Math.round((new Date(date+"T00:00") - today) / 864e5);
   return left === 0 ? "hari ini" : left > 0 ? `${left} hari lagi` : `lewat ${-left} hari`;
+}
+// ujian dari dosen: ditambah sekali; yang sudah dihapus tidak muncul lagi
+const EXAMS = [["fj-fangge-1","2027-01-13",15],["fj-fangge-2","2027-03-10",30],["fj-fangge-3","2027-04-07",40]];
+function addExams(){
+  data.seeded = data.seeded || [];
+  for(const [id,date,n] of EXAMS) if(!data.seeded.includes(id)){
+    data.seeded.push(id);
+    data.tasks.push({text:`Tes 方歌 ke-${id.slice(-1)} (${n}首)`,sub:"方剂学",kind:"Ujian",date,done:false});
+  }
 }
 const sorted = () => [...data.tasks].sort((a,b) => a.done - b.done || a.date.localeCompare(b.date));
 function taskItem(t){
@@ -489,7 +506,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 document.querySelectorAll(".pills button").forEach(b => b.onclick = () => {
   b.parentElement.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); $(x.dataset.view).classList.toggle("hidden", x!==b); });
 });
-function drawAll(){ drawClass(); drawHome(); drawSchedule(); drawTasks(); drawStudy(); drawGrades(); drawAbsent(); }
+function drawAll(){ addExams(); drawClass(); drawHome(); drawSchedule(); drawTasks(); drawStudy(); drawGrades(); drawAbsent(); }
 /* sinkron antar perangkat: hanya aktif di versi web (Google Apps Script) */
 // Sinkron aktif hanya kalau dibuka lewat link pribadi (#k=...). Kunci tidak ada di dalam halaman.
 const API = "https://script.google.com/macros/s/AKfycbyZCNVvCuXOQjV1LQFXl7pX8f0vBwBTj_MZrJ4e_v076aXQGl8rA0RJbjd402MY6YuPpQ/exec";
