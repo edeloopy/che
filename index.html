@@ -133,10 +133,7 @@ section h2:not(:first-child){border-top:1px solid var(--brown);padding-top:10px;
 
 <section id="jadwal" class="hidden">
   <h2>Jadwal mingguan 🗓️</h2>
-  <div class="row">
-    <label>Sekarang minggu ke <input id="week" type="number" min="1" max="40" style="width:90px" placeholder="?"></label>
-    <small id="weekNote"></small>
-  </div>
+  <div class="row"><b id="weekNote"></b></div>
   <div id="days"></div>
 </section>
 
@@ -155,7 +152,7 @@ section h2:not(:first-child){border-top:1px solid var(--brown);padding-top:10px;
 
 <section id="belajar" class="hidden">
   <h2>Belajar 📚</h2>
-  <p><small>Terisi otomatis dari folder pelajaran di laptop, tiap jam 18:00.</small></p>
+  <p><small>Ketuk pelajaran untuk lihat semua hasil kelasnya.</small></p>
   <div id="study"></div>
 </section>
 
@@ -201,6 +198,7 @@ function cute(root){
   }
 }
 const PREVIEWS = {"经络腧穴|2026-12-28": "Perkiraan materi: 经络总论 (pengantar meridian).\n1. 经络 = 经脉 (jalur utama) + 络脉 (cabang).\n2. Ada 十二经脉, 奇经八脉, dan 十五络脉.\n3. Urutan aliran: 肺→大肠→胃→脾→心→小肠→膀胱→肾→心包→三焦→胆→肝.\nCoba jawab: 奇经八脉 itu apa saja?", "医古文|2026-12-29": "Perkiraan materi: 《秦医缓和》 (dari 左传).\n1. 医缓 memeriksa 晋景公: asal ungkapan 病入膏肓 (penyakit sudah tak tertolong).\n2. 医和 memeriksa 晋平公 dan menjelaskan 六气: 阴、阳、风、雨、晦、明.\nCoba jawab: 膏肓 itu di mana?", "方剂学|2026-12-29": "Perkiraan materi: 总论 (pengantar formula).\n1. Susunan resep: 君、臣、佐、使 (peran tiap herbal).\n2. 八法: 汗、吐、下、和、温、清、消、补.\nCoba jawab: apa tugas 君药?", "组胚|2026-12-30": "Perkiraan materi: 绪论 (pengantar histologi dan embriologi).\n1. Empat jaringan dasar: 上皮组织、结缔组织、肌组织、神经组织.\n2. Pewarnaan HE: inti sel kebiruan (嗜碱性), sitoplasma umumnya merah muda (嗜酸性).\nCoba jawab: sebutkan contoh tiap jaringan.", "推拿手法|2026-12-30": "Perkiraan materi: pengantar teknik 推拿.\n1. Syarat gerakan: 持久、有力、均匀、柔和、深透 (tahan lama, bertenaga, merata, lembut, meresap).\n2. Contoh teknik: 一指禅推法、滚法、揉法.\nCoba: latih 揉法 pelan di lengan sendiri.", "病理学|2026-12-31": "Perkiraan materi: 细胞和组织的适应与损伤 (adaptasi dan cedera sel).\n1. Empat bentuk 适应: 萎缩 (mengecil), 肥大 (membesar), 增生 (jumlah sel bertambah), 化生 (berubah jenis sel).\n2. Cedera yang bisa pulih (变性): contohnya 细胞水肿 dan 脂肪变.\n3. Kematian sel: 坏死 (nekrosis, disertai radang) vs 凋亡 (apoptosis, terprogram, tanpa radang).\n4. Jenis 坏死: 凝固性、液化性、纤维素样坏死.\nCoba jawab: apa beda 肥大 dan 增生?", "医古文|2026-12-31": "Perkiraan materi: 《扁鹊传》 (dari 史记, karya 司马迁).\n1. 扁鹊 belajar dari 长桑君, lalu dikenal sebagai tabib yang sangat ahli.\n2. Kasus 虢太子: 尸厥 (pingsan seperti mati) berhasil disadarkan.\n3. Kasus 齐桓侯: penyakit dari 腠理 masuk ke 血脉、肠胃、骨髓 karena terlambat diobati.\n4. 六不治: enam keadaan yang sulit diobati, misalnya 信巫不信医 (percaya dukun, bukan tabib).\nCoba jawab: kenapa 扁鹊 akhirnya pergi dari 齐桓侯?"};
+const CLASSLOG = {"经络腧穴|2026-12-28": {"summary": "Pengantar 针灸 dan sistem 经络 (4 rekaman + buku hlm. 9-17).\n1. 针法 zhēnfǎ menusuk atau menekan titik; 灸法 jiǔfǎ menghangatkan titik dengan 艾绒 (serat mugwort).\n2. Sejarah: 马王堆 脉书 (literatur 经络 tertua, sering diujikan), 《黄帝内经》, 《针灸甲乙经》 (349 titik), 《针灸大成》.\n3. 经络 = saluran 气血 yang menghubungkan 脏腑 dan seluruh tubuh. 经 = batang utama, 络 = cabang.\n4. 十二经脉: arah 手三阴 胸→手, 手三阳 手→头, 足三阳 头→足, 足三阴 足→腹胸.\n5. Urutan aliran: 肺→大肠→胃→脾→心→小肠→膀胱→肾→心包→三焦→胆→肝→肺.\nInfo dosen: nilai 平时 60 + akhir 40, ujian 点穴 19 April, fokus buku 上篇 & 中篇 (下篇 baca sendiri).", "review": "Yang perlu diingat:\n1. Cek pembagian kelas kecil di 学习通 dan cari partner latihan 点穴.\n2. Pasangan 表里: 太阴-阳明, 少阴-太阳, 厥阴-少阳.\n3. Pengecualian: di bawah 8寸 di atas mata kaki dalam, 肝经 ada di depan 脾经.\nCek diri:\n1. Apa beda 经 dan 络?\n2. Meridian apa saja yang termasuk 手三阳?\n3. Setelah 足厥阴肝经, aliran kembali ke mana?"}};
 const FACTS = ["《黄帝内经》 (Huangdi Neijing), kitab dasar 中医, terdiri dari dua bagian: 《素问》 dan 《灵枢》.", "张仲景 (Zhang Zhongjing) menulis 《伤寒杂病论》 dan dijuluki 医圣, si “orang suci pengobatan”.", "李时珍 (Li Shizhen) menyusun 《本草纲目》 selama kurang lebih 27 tahun.", "《本草纲目》 mencatat 1.892 jenis bahan obat.", "华佗 (Hua Tuo) terkenal memakai 麻沸散, ramuan bius untuk operasi. Sayangnya resep aslinya sudah hilang.", "五禽戏, senam yang dikaitkan dengan 华佗, meniru gerakan harimau, rusa, beruang, monyet, dan burung.", "《神农本草经》 membagi 365 obat menjadi tiga kelas: 上品, 中品, dan 下品.", "四诊, empat cara memeriksa dalam 中医, adalah 望 (melihat), 闻 (mendengar dan membaui), 问 (bertanya), 切 (meraba nadi).", "闻 dalam 四诊 artinya bukan cuma mendengar, tapi juga mencium bau.", "十二正经 ditambah 任脉 dan 督脉 sering disebut 十四经.", "Standar WHO mengakui 361 titik akupunktur pada 14 meridian.", "合谷 (LI4), titik di antara ibu jari dan telunjuk, secara tradisional dihindari pada ibu hamil.", "足三里 (ST36) adalah salah satu titik paling terkenal untuk menguatkan limpa dan lambung.", "涌泉 (KI1) di telapak kaki adalah titik pertama meridian ginjal.", "百会 (GV20) ada di puncak kepala, namanya berarti “seratus pertemuan”.", "皇甫谧 (Huangfu Mi) menulis 《针灸甲乙经》, kitab akupunktur-moksibusi tertua yang khusus dan masih ada.", "王惟一 pada masa Dinasti Song membuat patung perunggu bertitik akupunktur (针灸铜人) untuk ujian murid.", "Saat ujian dengan 针灸铜人, patungnya dilapisi lilin dan diisi air. Kalau tusukan tepat, airnya keluar.", "五味, lima rasa obat, adalah 酸 asam, 苦 pahit, 甘 manis, 辛 pedas, dan 咸 asin.", "四气, empat sifat obat, adalah 寒 dingin, 热 panas, 温 hangat, dan 凉 sejuk.", "Susunan resep 中医 punya peran seperti kerajaan: 君, 臣, 佐, 使.", "四君子汤 berisi 人参, 白术, 茯苓, dan 甘草, resep dasar untuk menambah qi.", "四物汤 berisi 熟地黄, 当归, 白芍, dan 川芎, resep dasar untuk menambah darah.", "甘草 (akar manis) muncul di sangat banyak resep, salah satunya untuk menyelaraskan obat-obat lain.", "麻黄汤 hanya terdiri dari empat bahan: 麻黄, 桂枝, 杏仁, 甘草.", "六味地黄丸 dikembangkan oleh 钱乙 (Qian Yi), tokoh besar pengobatan anak.", "孙思邈 (Sun Simiao) dijuluki 药王, si “raja obat”.", "孙思邈 menulis 《大医精诚》, teks tentang etika dan ketulusan seorang tabib.", "扁鹊 (Bian Que) adalah tabib legendaris yang dikaitkan dengan awal pemeriksaan nadi.", "叶天士 adalah tokoh penting aliran 温病 (penyakit hangat) pada masa Dinasti Qing.", "屠呦呦 (Tu Youyou) menemukan artemisinin dengan petunjuk dari naskah kuno 葛洪, lalu meraih Nobel 2015.", "Huruf 药 (obat) versi tradisional, 藥, punya radikal rumput di atas dan 樂 (musik, gembira) di bawah.", "Huruf 医 versi tradisional, 醫, di bagian bawahnya ada 酉, yang berkaitan dengan arak.", "五脏 adalah 心, 肝, 脾, 肺, 肾.", "Dalam 五行: 肝 milik kayu, 心 api, 脾 tanah, 肺 logam, 肾 air.", "Dalam 中医, lima emosi dipasangkan dengan organ: 怒 hati, 喜 jantung, 思 limpa, 悲 paru, 恐 ginjal.", "“冬病夏治” artinya penyakit yang sering kambuh di musim dingin dirawat sejak musim panas, misalnya dengan 三伏贴.", "推拿 dulu juga disebut 按摩 atau 按跷.", "八段锦 adalah latihan 气功 berisi delapan gerakan.", "Akupunktur-moksibusi 中医 masuk daftar Warisan Budaya Takbenda UNESCO pada 2010."];
 const CALENDAR = [];
 const STUDY = [];
@@ -210,18 +208,19 @@ const PINYIN = {"方剂学":"fāngjìxué","病理学":"bìnglǐxué","医古文
 const END = {"09:40":"12:00","10:30":"12:00","13:30":"16:40","18:00":"20:20"};
 const DAYS = ["周一","周二","周三","周四","周五"];
 const dayDate = (d, month) => `周${"日一二三四五六"[d.getDay()]} · ${d.toLocaleDateString("id-ID",{day:"numeric",month})}`;
-const span = w => w >= 16 && w <= 29;
+const span = w => w >= 1 && w <= 14;
+const SPECIAL = [3,6,10,14]; // Rabu malam diisi 方剂学
 // [day, start time, subject, teacher, week note, week test]
 const CLASSES = [
-  [0,"13:30","经络腧穴","赵玲","minggu 16-29",span],
+  [0,"13:30","经络腧穴","赵玲","minggu 1-14",span],
   [1,"10:30","医古文","沈成",""],
-  [1,"13:30","方剂学","陈少丽","minggu 16-29",span],
+  [1,"13:30","方剂学","陈少丽","minggu 1-14",span],
   [2,"13:30","组胚","",""],
-  [2,"18:00","推拿手法","秦元","selain minggu 18, 21, 25, 29",w=>![18,21,25,29].includes(w)],
-  [2,"18:00","方剂学","陈少丽","minggu 18, 21, 25, 29",w=>[18,21,25,29].includes(w)],
-  [3,"13:30","病理学","侯陈建","minggu 16-29",span],
+  [2,"18:00","推拿手法","秦元","selain minggu 3, 6, 10, 14",w=>!SPECIAL.includes(w)],
+  [2,"18:00","方剂学","陈少丽","minggu 3, 6, 10, 14",w=>SPECIAL.includes(w)],
+  [3,"13:30","病理学","侯陈建","minggu 1-14",span],
   [3,"18:00","医古文","沈成",""],
-  [4,"09:40","方剂学","陈少丽","minggu 16-29",span]
+  [4,"09:40","方剂学","陈少丽","minggu 1-14",span]
 ];
 // ruang dari 推荐课表 25级; 组胚 belum ada di tabel
 const ROOMS = {"0|经络腧穴":"8号楼303","1|医古文":"10号楼109","1|方剂学":"10号楼105","2|推拿手法":"11号楼106","2|方剂学":"10号楼105","3|病理学":"国教院216","3|医古文":"10号楼109","4|方剂学":"10号楼105"};
@@ -230,8 +229,6 @@ const $ = id => document.getElementById(id);
 const fresh = () => ({sessions:[],tasks:[],cards:[],notes:[],grades:[],absent:{},focus:{},info:{},week:null});
 let data = fresh();
 try { data = {...data, ...JSON.parse(localStorage.getItem("sekolahku"))}; } catch {}
-// 28 Desember 2026 = minggu ke-16 (bisa diubah di halaman Jadwal)
-if(!data.week) data.week = {n:16, monday: new Date(2026,11,28).toISOString()};
 const keep = () => localStorage.setItem("sekolahku", JSON.stringify(data));
 let edits = 0;
 const save = () => { data.dirty = true; edits++; keep(); queueSync(); };
@@ -248,8 +245,17 @@ const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-$
 
 /* jadwal */
 const monday = d => { const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - (x.getDay()+6)%7); return x; };
-const currentWeek = () => data.week ? data.week.n + Math.round((monday(new Date()) - new Date(data.week.monday)) / 6048e5) : null;
-const classesOn = (i, w) => CLASSES.filter(c => c[0]===i && (!w || !c[5] || c[5](w)));
+// minggu 1 mulai 28 Des 2026; 18 Jan - 21 Feb 2027 libur (tidak dihitung)
+const START_DAY = new Date(2026,11,28), BREAK = ["2027-01-18","2027-02-21"], BREAK_WEEKS = 5;
+const isBreak = d => ymd(d) >= BREAK[0] && ymd(d) <= BREAK[1];
+function weekNo(d){ // null = libur, sebelum, atau sesudah semester
+  if(isBreak(d)) return null;
+  let n = Math.round((monday(d) - START_DAY) / 6048e5) + 1;
+  if(ymd(d) > BREAK[1]) n -= BREAK_WEEKS;
+  return span(n) ? n : null;
+}
+function weekStart(w){ const d = new Date(START_DAY); d.setDate(d.getDate() + (w-1)*7 + (w>3 ? BREAK_WEEKS*7 : 0)); return d; }
+const classesOn = (i, w) => w ? CLASSES.filter(c => c[0]===i && (!c[5] || c[5](w))) : [];
 function tappable(box, fn){
   box.classList.add("tap"); box.tabIndex = 0; box.role = "button";
   box.onclick = fn; box.onkeydown = e => { if(e.key==="Enter" || e.key===" "){ e.preventDefault(); fn(); } };
@@ -257,9 +263,8 @@ function tappable(box, fn){
 }
 const classItem = c => { const [,time,s,teacher,note] = c; return tappable(item(s, `${time} ${s}`, [roomOf(c),teacher,PINYIN[s],note].filter(Boolean).join(" · ")), () => openClass(s)); };
 function drawSchedule(){
-  const w = currentWeek(), today = (new Date().getDay()+6)%7;
-  $("week").value = w ?? "";
-  $("weekNote").textContent = w ? "Berganti otomatis tiap 周一." : "Belum diisi, jadi semua kelas ditampilkan.";
+  const now = new Date(), w = weekNo(now), today = (now.getDay()+6)%7;
+  $("weekNote").textContent = w ? `Sekarang minggu ke-${w}` : isBreak(now) ? "Libur 18 Jan - 21 Feb ☁️" : "Di luar minggu kuliah";
   const START = 8, PX = innerWidth < 600 ? 38 : 48, hours = t => Number(t.slice(0,2)) + Number(t.slice(3))/60;
   const head = el("div",{className:"tt tt-head"}, el("span",{textContent:"⏰"}), ...DAYS.map((d,i) => el("span",{textContent:d,className:i===today?"today":""})));
   const times = el("div",{className:"tt-col",style:`height:${13*PX}px`}, ...["08:00","08:50","09:40","10:30","11:20","12:00","13:30","14:20","15:10","16:00","16:40","18:00","18:50","19:40","20:20"].map(t => el("span",{className:"tt-time",textContent:t,style:`top:${(hours(t)-START)*PX+8}px`})));
@@ -270,14 +275,13 @@ function drawSchedule(){
       const top = (hours(time)-START)*PX+8, height = (hours(END[time])-hours(time))*PX;
       const b = el("button",{className:"slot",ariaLabel:`${d} ${time}-${END[time]} ${sub} ${teacher} ${note}`,title:`${sub} · ${PINYIN[sub]} · ${teacher} · ${time}-${END[time]} · ${note}`,onclick:() => openClass(sub)},
         el("b",{textContent:sub}), el("small",{textContent:teacher}), el("small",{textContent:roomOf(c)}),
-        ...(note.startsWith("minggu 18") ? [el("small",{textContent:"mg 18·21·25·29"})] : []));
+        ...(note.startsWith("minggu 3") ? [el("small",{textContent:"mg 3·6·10·14"})] : []));
       b.style.cssText = `top:${top}px;height:${height}px;left:${n*100/same.length}%;width:${100/same.length}%;background:${COLORS[sub]}`;
       return b;
     }));
   });
   $("days").replaceChildren(head, el("div",{className:"tt"}, times, ...cols));
 }
-$("week").onchange = e => { const n = parseInt(e.target.value,10); data.week = n > 0 ? {n, monday: monday(new Date()).toISOString()} : null; save(); drawAll(); };
 
 /* kelas */
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
@@ -290,8 +294,8 @@ function goTab(id){
 function openClass(sub, sid=null){ openSub = sub; openId = sid; goTab("kelas"); drawClass(); }
 const teacherOf = s => (CLASSES.find(c => c[2]===s && c[3]) || [])[3] || "guru belum ada";
 const niceDate = d => dayDate(new Date(d+"T00:00"), "long");
-const weekOf = d => data.week ? data.week.n + Math.round((monday(new Date(d+"T00:00")) - new Date(data.week.monday)) / 6048e5) : null;
-const sessionTitle = x => { const w = weekOf(x.date); return (w > 0 ? `Minggu ${w} · ` : "") + niceDate(x.date); };
+const weekOf = d => weekNo(new Date(d+"T00:00"));
+const sessionTitle = x => { const w = weekOf(x.date); return (w ? `Minggu ${w} · ` : "") + niceDate(x.date); };
 function drawClass(){
   $("classList").classList.toggle("hidden", !!openSub);
   $("classPage").classList.toggle("hidden", !openSub);
@@ -307,16 +311,18 @@ function drawClass(){
   const head = item(openSub, `${openSub} · ${PINYIN[openSub]}`, x ? sessionTitle(x) : teacherOf(openSub));
   $("classPage").replaceChildren(el("div",{className:"row"},back), head, ...(x ? sessionView(x) : classView(openSub)));
 }
+const logOf = (sub, date) => CLASSLOG[`${sub}|${date}`] || {};
 function meetings(sub){
-  const anchor = new Date(data.week.monday), dates = new Set(data.sessions.filter(x => x.sub===sub).map(x => x.date));
-  for(let w=16; w<=29; w++) for(const c of CLASSES){
+  const dates = new Set(data.sessions.filter(x => x.sub===sub).map(x => x.date));
+  Object.keys(CLASSLOG).forEach(k => { const [s,d] = k.split("|"); if(s===sub) dates.add(d); });
+  for(let w=1; w<=14; w++) for(const c of CLASSES){
     if(c[2]!==sub || (c[5] && !c[5](w))) continue;
-    const d = new Date(anchor); d.setDate(d.getDate() + (w - data.week.n)*7 + c[0]);
+    const d = weekStart(w); d.setDate(d.getDate() + c[0]);
     dates.add(ymd(d));
   }
   // pertemuan baru muncul 1 hari sebelum kelas
   const limit = new Date(); limit.setDate(limit.getDate()+1);
-  return [...dates].filter(d => d <= ymd(limit)).sort();
+  return [...dates].filter(d => d <= ymd(limit) && !isBreak(new Date(d+"T00:00"))).sort();
 }
 function openMeeting(sub, date){
   let x = data.sessions.find(v => v.sub===sub && v.date===date);
@@ -328,7 +334,8 @@ function classView(sub){
   const row = date => {
     const x = data.sessions.find(v => v.sub===sub && v.date===date);
     const mark = date===today ? " · hari ini 💗" : date===next ? " · berikutnya" : "";
-    return tappable(item(sub, sessionTitle({date}) + mark, x && x.summary ? x.summary.slice(0,80) : PREVIEWS[`${sub}|${date}`] ? "✨ Preview sudah ada" : "Belum ada rangkuman"), () => openMeeting(sub, date));
+    const summary = logOf(sub,date).summary || (x && x.summary);
+    return tappable(item(sub, sessionTitle({date}) + mark, summary ? summary.split("\n")[0].slice(0,80) : PREVIEWS[`${sub}|${date}`] ? "✨ Preview sudah ada" : "Belum ada rangkuman"), () => openMeeting(sub, date));
   };
   const past = all.filter(d => d < today), coming = all.filter(d => d >= today), tasks = sorted().filter(t => t.sub===sub);
   return [
@@ -339,10 +346,7 @@ function classView(sub){
     ...(past.length ? [el("h2",{textContent:"Sudah lewat"}), ...past.reverse().map(row)] : [])
   ];
 }
-function area(x, key, title, hint){
-  const t = el("textarea",{value:x[key]||"",placeholder:hint,ariaLabel:title,oninput:() => { x[key] = t.value; save(); }});
-  return el("div",{className:"card"}, el("b",{textContent:title}), t);
-}
+const textCard = (title, text) => el("div",{className:"card"}, el("b",{textContent:title}), el("p",{textContent:text,style:"white-space:pre-wrap"}));
 const isAgenda = t => t.kind==="Agenda";
 function listBox(x, agenda){
   const title = agenda ? "📌 Agenda" : "📝 Tugas", name = agenda ? "Agenda" : "Tugas";
@@ -376,19 +380,16 @@ function infoBox(sub){
     el("p",{textContent:`Guru: ${teacherOf(sub)}`,style:"margin:8px 0 0"}), ...times,
     el("p",{style:"margin:8px 0 0"}, el("b",{textContent:"Persentase nilai"}), el("br"), ...(GRADING[sub] ? GRADING[sub].flatMap((t,i) => i ? [el("br"), t] : [t]) : ["Belum ada info."])));
 }
+// preview, rangkuman, review satu pertemuan (rangkuman & review diisi Class Monitor dari transkrip)
+function results(sub, date){
+  const log = logOf(sub,date), x = data.sessions.find(v => v.sub===sub && v.date===date) || {}, ready = PREVIEWS[`${sub}|${date}`];
+  return [["✨ Preview", ready], ["📒 Rangkuman kelas", log.summary || x.summary], ["🔁 Review", log.review || x.review]].filter(([,t]) => t);
+}
 function sessionView(x){
-  const ready = PREVIEWS[`${x.sub}|${x.date}`];
-  return [
-    ...(ready ? [el("div",{className:"card"}, el("b",{textContent:"✨ Preview dari Class Monitor"}), el("p",{textContent:ready,style:"white-space:pre-wrap"}))] : []),
-    listBox(x,false),
-    listBox(x,true),
-    area(x,"summary","📒 Rangkuman kelas hari itu","Poin penting yang diajarkan"),
-    area(x,"review","🔁 Review (sesudah kelas)","Yang sudah paham dan yang masih bingung"),
-    el("button",{textContent:"Kosongkan pertemuan ini",onclick:() => {
-      if(!confirm("Hapus semua isi pertemuan ini?")) return;
-      data.sessions.splice(data.sessions.indexOf(x),1); save(); openId = null; drawClass();
-    }})
-  ];
+  const age = Math.round((new Date().setHours(0,0,0,0) - new Date(x.date+"T00:00")) / 864e5);
+  const cards = results(x.sub, x.date).map(([title,text]) => textCard(title,text));
+  if(age >= 2) return cards.length ? cards : [empty("Belum ada transkrip untuk pertemuan ini.")];
+  return [...cards, ...(logOf(x.sub,x.date).summary ? [] : [empty("Rangkuman & review muncul setelah transkrip kelasnya ada.")]), listBox(x,false), listBox(x,true)];
 }
 
 /* tugas */
@@ -401,16 +402,27 @@ function when(date){
 const EXAMS = [["fj-fangge-1","2027-01-13",15],["fj-fangge-2","2027-03-10",30],["fj-fangge-3","2027-04-07",40]];
 function addExams(){
   data.seeded = data.seeded || [];
+  for(const [key,log] of Object.entries(CLASSLOG)) for(const [i,t] of (log.tasks||[]).entries()){
+    const id = `${key}#${i}`;
+    if(data.seeded.includes(id)) continue;
+    data.seeded.push(id);
+    data.tasks.push({text:t.text,sub:key.split("|")[0],kind:t.kind,date:t.date,done:false});
+  }
   for(const [id,date,n] of EXAMS) if(!data.seeded.includes(id)){
     data.seeded.push(id);
     data.tasks.push({text:`Tes 方歌 ke-${id.slice(-1)} (${n}首)`,sub:"方剂学",kind:"Ujian",date,done:false});
   }
 }
-const sorted = () => [...data.tasks].sort((a,b) => a.done - b.done || a.date.localeCompare(b.date));
+const isDone = t => t.kind==="Tugas" ? t.done : t.date < ymd(new Date());
+const sorted = () => [...data.tasks].sort((a,b) => isDone(a) - isDone(b) || a.date.localeCompare(b.date));
 function taskItem(t){
-  const box = el("input",{type:"checkbox",checked:t.done,ariaLabel:"Selesai",onchange:() => { t.done = box.checked; save(); drawAll(); }});
-  const row = item(t.sub, `${t.kind==="Ujian" ? "🔔 Ujian: " : ""}${t.text}`, `${t.sub} · ${t.date} · ${t.done?"selesai":when(t.date)}`, box, delBtn("Hapus tugas ini?", () => data.tasks.splice(data.tasks.indexOf(t),1)));
-  if(t.done) row.classList.add("done");
+  const over = isDone(t), extra = [];
+  if(t.kind==="Tugas"){
+    const box = el("input",{type:"checkbox",checked:t.done,ariaLabel:"Selesai",onchange:() => { t.done = box.checked; save(); drawAll(); }});
+    extra.push(box);
+  }
+  const row = item(t.sub, `${t.kind==="Ujian" ? "🔔 Ujian: " : ""}${t.text}`, `${t.sub} · ${t.date} · ${!over ? when(t.date) : t.kind==="Tugas" ? "selesai" : "sudah lewat"}`, ...extra, delBtn("Hapus ini?", () => data.tasks.splice(data.tasks.indexOf(t),1)));
+  if(over) row.classList.add("done");
   return row;
 }
 function drawTasks(){
@@ -438,13 +450,19 @@ function drawLesson(){
   });
   $("lesson").replaceChildren(...(rows.length ? rows : [el("p",{textContent:"Tidak ada kelas hari ini, santai dulu."})]));
 }
+const showAll = {};
+function shortList(id, list){
+  const all = showAll[id], rows = (all ? list : list.slice(0,3)).map(taskItem);
+  if(list.length > 3) rows.push(el("div",{className:"row"}, el("button",{textContent: all ? "Tampilkan 3 saja" : `Lihat semua (${list.length})`,onclick:() => { showAll[id] = !all; drawHome(); }})));
+  $(id).replaceChildren(...rows);
+}
 function drawHome(){
   const now = new Date(), h = now.getHours(), i = (now.getDay()+6)%7;
   $("date").textContent = dayDate(now,"long") + " " + now.getFullYear();
   drawLesson();
   const day = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026,11,28)) / 864e5);
   $("fact").textContent = FACTS[((day % FACTS.length) + FACTS.length) % FACTS.length];
-  const list = classesOn(i, currentWeek()), open = sorted().filter(t => !t.done && !isAgenda(t)), plans = sorted().filter(t => !t.done && isAgenda(t) && t.date >= ymd(now));
+  const list = classesOn(i, weekNo(now)), open = sorted().filter(t => !isDone(t) && !isAgenda(t)), plans = sorted().filter(t => !isDone(t) && isAgenda(t));
   const chips = [...list].sort((a,b) => a[1].localeCompare(b[1])).map(c => {
     const [,time,sub] = c;
     const b = el("button",{onclick:() => openClass(sub),ariaLabel:`${time}-${END[time]} ${sub} ${roomOf(c)}`}, icon(sub), el("span",{}, el("b",{textContent:sub}), el("small",{textContent:[`${time}-${END[time]}`, roomOf(c)].filter(Boolean).join(" · ")})));
@@ -452,21 +470,33 @@ function drawHome(){
     return b;
   });
   $("todayClasses").className = "daybar";
-  $("todayClasses").replaceChildren(...(chips.length ? chips : [el("small",{textContent:"Tidak ada kelas hari ini ☁️"})]));
-  $("soon").replaceChildren(...(open.length ? open.slice(0,3).map(taskItem) : []));
-  $("agendaSoon").replaceChildren(...(plans.length ? plans.slice(0,3).map(taskItem) : []));
+  $("todayClasses").replaceChildren(...(chips.length ? chips : [el("small",{textContent:isBreak(now) ? "Libur, tidak ada kelas ☁️" : "Tidak ada kelas hari ini ☁️"})]));
+  shortList("soon", open);
+  shortList("agendaSoon", plans);
 }
 
 /* belajar: materi dibuat Class Monitor dari folder pelajaran */
+let studySub = null;
+const foldCard = (title, ...body) => el("details",{className:"card"}, el("summary",{}, el("b",{textContent:title})), ...body);
+const para = text => el("p",{textContent:text,style:"white-space:pre-wrap"});
 function drawStudy(){
-  $("study").replaceChildren(...SUBJECTS.map(sub => {
-    const list = STUDY.filter(m => m.subject===sub).sort((a,b) => b.updated.localeCompare(a.updated));
-    const head = item(sub, sub, list.length ? `${list.length} materi` : "Belum ada file di folder");
-    return el("div",{}, head, ...list.map(m => el("details",{className:"card"},
-      el("summary",{}, el("b",{textContent:m.title})),
-      el("p",{textContent:m.text,style:"white-space:pre-wrap"}),
-      el("small",{textContent:`Dari ${m.file} · diperbarui ${m.updated}`}))));
-  }));
+  const files = sub => STUDY.filter(m => m.subject===sub).sort((a,b) => b.updated.localeCompare(a.updated));
+  const classes = sub => meetings(sub).filter(d => results(sub,d).length).reverse();
+  const open = sub => { studySub = sub; drawStudy(); scrollTo(0,0); };
+  if(!studySub){
+    $("study").replaceChildren(...SUBJECTS.map(sub => tappable(item(sub, sub, `${classes(sub).length} hasil kelas · ${files(sub).length} materi`), () => open(sub))));
+    return;
+  }
+  const sub = studySub, list = classes(sub), mats = files(sub);
+  $("study").replaceChildren(
+    el("div",{className:"row"}, el("button",{textContent:"‹ Semua pelajaran",onclick:() => open(null)})),
+    item(sub, `${sub} · ${PINYIN[sub]}`, teacherOf(sub)),
+    el("h2",{textContent:"Hasil kelas"}), ...(list.length ? list.map((d,i) => {
+      const box = foldCard(sessionTitle({date:d}), ...results(sub,d).flatMap(([title,text]) => [el("p",{style:"margin:10px 0 0"}, el("b",{textContent:title})), para(text)]));
+      box.open = i===0;
+      return box;
+    }) : [empty("Belum ada hasil kelas.")]),
+    ...(mats.length ? [el("h2",{textContent:"Materi dari folder"}), ...mats.map(m => foldCard(m.title, para(m.text), el("small",{textContent:`Dari ${m.file} · diperbarui ${m.updated}`})))] : []));
 }
 
 /* nilai & absen */
@@ -500,6 +530,7 @@ $("importFile").onchange = async e => {
 /* navigasi */
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   if(b.dataset.tab === "kelas"){ openSub = openId = null; }
+  if(b.dataset.tab === "belajar"){ studySub = null; drawStudy(); }
   goTab(b.dataset.tab);
   if(b.dataset.tab === "kelas") drawClass();
 });
