@@ -150,12 +150,6 @@ section h2:not(:first-child){border-top:1px solid var(--brown);padding-top:10px;
   <h2>Agenda 📌</h2><div id="agendas"></div>
 </section>
 
-<section id="belajar" class="hidden">
-  <h2>Belajar 📚</h2>
-  <p><small>Ketuk pelajaran untuk lihat semua hasil kelasnya.</small></p>
-  <div id="study"></div>
-</section>
-
 <section id="lainnya" class="hidden">
   <div class="pills" data-group="lainnya"><button class="on" data-view="nilai">🌟 Nilai</button><button data-view="absen">🙋 Absen</button><button data-view="data">💾 Data</button></div>
   <div id="nilai">
@@ -180,7 +174,6 @@ section h2:not(:first-child){border-top:1px solid var(--brown);padding-top:10px;
   <button data-tab="kelas"><span>🏫</span>Kelas</button>
   <button data-tab="jadwal"><span>🗓️</span>Jadwal</button>
   <button data-tab="tugas"><span>📝</span>Tugas</button>
-  <button data-tab="belajar"><span>📚</span>Belajar</button>
   <button data-tab="lainnya"><span>🎀</span>Lainnya</button>
 </nav>
 <script>
@@ -301,7 +294,7 @@ function drawClass(){
   $("classPage").classList.toggle("hidden", !openSub);
   $("classGrid").replaceChildren(...SUBJECTS.map(s => {
     const n = meetings(s).length;
-    const b = el("button",{onclick:() => openClass(s)}, icon(s), el("b",{textContent:s}), el("small",{textContent:teacherOf(s)}), el("small",{textContent:`${n} pertemuan`}));
+    const b = el("button",{onclick:() => openClass(s)}, icon(s), el("b",{textContent:s}), el("small",{textContent:teacherOf(s)}), el("small",{textContent:`${n} pertemuan · ${files(s).length} materi`}));
     b.style.background = COLORS[s];
     return b;
   }));
@@ -343,7 +336,8 @@ function classView(sub){
     el("h2",{textContent:"Tugas & ujian pelajaran ini"}), ...(tasks.some(t => !isAgenda(t)) ? tasks.filter(t => !isAgenda(t)).map(taskItem) : [empty("Belum ada tugas.")]),
     el("h2",{textContent:"Agenda pelajaran ini"}), ...(tasks.some(isAgenda) ? tasks.filter(isAgenda).map(taskItem) : [empty("Belum ada agenda.")]),
     el("h2",{textContent:"Pertemuan kelas 📅"}), ...(coming.length ? coming.map(row) : [empty("Pertemuan berikutnya muncul 1 hari sebelum kelas.")]),
-    ...(past.length ? [el("h2",{textContent:"Sudah lewat"}), ...past.reverse().map(row)] : [])
+    ...(past.length ? [el("h2",{textContent:"Sudah lewat"}), ...past.reverse().map(row)] : []),
+    ...(files(sub).length ? [el("h2",{textContent:"Materi dari folder 📚"}), ...files(sub).map(materiCard)] : [])
   ];
 }
 const textCard = (title, text) => el("div",{className:"card"}, el("b",{textContent:title}), el("p",{textContent:text,style:"white-space:pre-wrap"}));
@@ -394,7 +388,7 @@ function results(sub, date){
 }
 function sessionView(x){
   const age = Math.round((new Date().setHours(0,0,0,0) - new Date(x.date+"T00:00")) / 864e5);
-  const cards = results(x.sub, x.date).map(([title,text]) => textCard(title,text));
+  const cards = results(x.sub, x.date).filter(([title]) => x.date >= ymd(new Date()) || !title.includes("Preview")).map(([title,text]) => textCard(title,text));
   if(age >= 2) return cards.length ? cards : [empty("Belum ada transkrip untuk pertemuan ini.")];
   return [...cards, ...(logOf(x.sub,x.date).summary ? [] : [empty("Rangkuman & review muncul setelah transkrip kelasnya ada.")]), listBox(x,false), listBox(x,true)];
 }
@@ -487,30 +481,11 @@ function drawHome(){
   shortList("agendaSoon", plans);
 }
 
-/* belajar: materi dibuat Class Monitor dari folder pelajaran */
-let studySub = null;
+/* materi: dibuat Class Monitor dari folder pelajaran */
+const files = sub => STUDY.filter(m => m.subject===sub).sort((a,b) => b.updated.localeCompare(a.updated));
 const foldCard = (title, ...body) => el("details",{className:"card"}, el("summary",{}, el("b",{textContent:title})), ...body);
 const para = text => el("p",{textContent:text,style:"white-space:pre-wrap"});
-function drawStudy(){
-  const files = sub => STUDY.filter(m => m.subject===sub).sort((a,b) => b.updated.localeCompare(a.updated));
-  const shown = (sub,d) => results(sub,d).filter(([title]) => d >= ymd(new Date()) || !title.includes("Preview"));
-  const classes = sub => meetings(sub).filter(d => shown(sub,d).length).reverse();
-  const open = sub => { studySub = sub; drawStudy(); scrollTo(0,0); };
-  if(!studySub){
-    $("study").replaceChildren(...SUBJECTS.map(sub => tappable(item(sub, sub, `${classes(sub).length} hasil kelas · ${files(sub).length} materi`), () => open(sub))));
-    return;
-  }
-  const sub = studySub, list = classes(sub), mats = files(sub);
-  $("study").replaceChildren(
-    el("div",{className:"row"}, el("button",{textContent:"‹ Semua pelajaran",onclick:() => open(null)})),
-    item(sub, `${sub} · ${PINYIN[sub]}`, teacherOf(sub)),
-    el("h2",{textContent:"Hasil kelas"}), ...(list.length ? list.map((d,i) => {
-      const box = foldCard(sessionTitle({date:d}), ...shown(sub,d).flatMap(([title,text]) => [el("p",{style:"margin:10px 0 0"}, el("b",{textContent:title})), para(text)]));
-      box.open = i===0;
-      return box;
-    }) : [empty("Belum ada hasil kelas.")]),
-    ...(mats.length ? [el("h2",{textContent:"Materi dari folder"}), ...mats.map(m => foldCard(m.title, para(m.text), ...(m.original ? [el("p",{}, el("a",{href:`https://github.com/edeloopy/che-classes/blob/main/${encodeURI(m.original)}`,target:"_blank",rel:"noopener",textContent:"📄 Buka file asli (login GitHub)"}))] : []), el("small",{textContent:`Dari ${m.file} · diperbarui ${m.updated}`})))] : []));
-}
+const materiCard = m => foldCard(m.title, para(m.text), ...(m.original ? [el("p",{}, el("a",{href:`https://github.com/edeloopy/che-classes/blob/main/${encodeURI(m.original)}`,target:"_blank",rel:"noopener",textContent:"📄 Buka file asli (login GitHub)"}))] : []), el("small",{textContent:`Dari ${m.file} · diperbarui ${m.updated}`}));
 
 /* nilai & absen */
 function drawGrades(){
@@ -543,14 +518,13 @@ $("importFile").onchange = async e => {
 /* navigasi */
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   if(b.dataset.tab === "kelas"){ openSub = openId = null; }
-  if(b.dataset.tab === "belajar"){ studySub = null; drawStudy(); }
   goTab(b.dataset.tab);
   if(b.dataset.tab === "kelas") drawClass();
 });
 document.querySelectorAll(".pills button").forEach(b => b.onclick = () => {
   b.parentElement.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x===b); $(x.dataset.view).classList.toggle("hidden", x!==b); });
 });
-function drawAll(){ addExams(); drawClass(); drawHome(); drawSchedule(); drawTasks(); drawStudy(); drawGrades(); drawAbsent(); }
+function drawAll(){ addExams(); drawClass(); drawHome(); drawSchedule(); drawTasks(); drawGrades(); drawAbsent(); }
 /* sinkron antar perangkat: hanya aktif di versi web (Google Apps Script) */
 // Sinkron aktif hanya kalau dibuka lewat link pribadi (#k=...). Kunci tidak ada di dalam halaman.
 const API = "https://script.google.com/macros/s/AKfycbyZCNVvCuXOQjV1LQFXl7pX8f0vBwBTj_MZrJ4e_v076aXQGl8rA0RJbjd402MY6YuPpQ/exec";
