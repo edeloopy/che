@@ -359,7 +359,14 @@ function listBox(x, agenda){
   }}, text, date, el("button",{className:"main",textContent:"Tambah"}));
   return el("div",{className:"card"}, el("b",{textContent:title}), ...sorted().filter(t => t.sub===x.sub && isAgenda(t)===agenda).map(taskItem), form);
 }
-const GRADING = {"方剂学":[
+const GRADING = {"病理学":[
+  "平时成绩 30分 (nilai harian):",
+  "• 考勤 5分 (absensi, 10x)",
+  "• 作业 21分 (PR, 7x)",
+  "• 课堂讨论 4分 (diskusi kelas, 2x)",
+  "期中考试 20分: ujian 18 Maret 2027",
+  "期末考试 50分"],
+"方剂学":[
   "平时过程性评价 40% (nilai harian):",
   "• 超星学习通: video, latihan, PR 15% (selesai sebelum mata kuliah berakhir)",
   "• 小组合作学习 3x 15% (kerja kelompok)",
@@ -400,6 +407,7 @@ function when(date){
 }
 // ujian dari dosen: ditambah sekali; yang sudah dihapus tidak muncul lagi
 const EXAMS = [["fj-fangge-1","2027-01-13",15],["fj-fangge-2","2027-03-10",30],["fj-fangge-3","2027-04-07",40]];
+const EXAMS_LAIN = [["bl-qizhong","2027-03-18","病理学","期中考试 (ujian tengah semester)"]];
 function addExams(){
   data.seeded = data.seeded || [];
   for(const [key,log] of Object.entries(CLASSLOG)) for(const [i,t] of (log.tasks||[]).entries()){
@@ -407,6 +415,10 @@ function addExams(){
     if(data.seeded.includes(id)) continue;
     data.seeded.push(id);
     data.tasks.push({text:t.text,sub:key.split("|")[0],kind:t.kind,date:t.date,done:false});
+  }
+  for(const [id,date,sub,text] of EXAMS_LAIN) if(!data.seeded.includes(id)){
+    data.seeded.push(id);
+    data.tasks.push({text,sub,kind:"Ujian",date,done:false});
   }
   for(const [id,date,n] of EXAMS) if(!data.seeded.includes(id)){
     data.seeded.push(id);
